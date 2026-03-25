@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Interactiva - Innovación Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-dot.active {
+            background-color: #3b82f6;
+            width: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans overflow-hidden h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center bg-slate-800 shadow-lg z-10">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                <i class="fas fa-rocket text-sm"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight">TECH<span class="text-blue-400">CORE</span></span>
+        </div>
+        <div id="slide-number" class="text-slate-400 font-medium">Diapositiva 1 / 10</div>
+    </header>
+
+    <!-- Slides Container -->
+    <main class="flex-grow relative flex items-center justify-center p-4 md:p-12 overflow-hidden">
+        
+        <!-- Diapositiva 1: Portada -->
+        <section class="slide active flex-col items-center text-center max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                El Futuro de la Tecnología
+            </h1>
+            <p class="text-xl text-slate-300 mb-8">Explorando las fronteras de la innovación digital y el desarrollo interactivo.</p>
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="Tecnología Global" class="rounded-2xl shadow-2xl border border-slate-700 w-full max-w-2xl h-64 object-cover" onerror="this.src='https://via.placeholder.com/800x400?text=Innovación+Tecnológica'">
+        </section>
+
+        <!-- Diapositiva 2: Introducción -->
+        <section class="slide flex-col items-start max-w-5xl w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 text-blue-400">¿Qué es la Innovación?</h2>
+                    <p class="text-lg text-slate-300 mb-4">La innovación no es solo crear algo nuevo, sino resolver problemas de formas que antes no podíamos imaginar.</p>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-emerald-500 mr-3"></i> Eficiencia operativa mejorada</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-emerald-500 mr-3"></i> Experiencia de usuario centrada</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-emerald-500 mr-3"></i> Escalabilidad global</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600" alt="Circuito Digital" class="rounded-xl shadow-lg mb-4 h-48 w-full object-cover">
+                    <p class="text-sm italic text-center text-slate-500">"La tecnología es mejor cuando une a la gente."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 3: Ejemplo de Código -->
+        <section class="slide flex-col items-start max-w-5xl w-full">
+            <h2 class="text-4xl font-bold mb-6 text-emerald-400">Desarrollo Moderno</h2>
+            <p class="text-lg text-slate-300 mb-6">Utilizar herramientas potentes permite construir interfaces rápidas y seguras.</p>
+            <div class="w-full bg-slate-950 rounded-xl p-6 font-mono text-sm border border-slate-800 shadow-inner">
+                <div class="flex space-x-2 mb-4">
+                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                </div>
+                <p class="text-blue-300">// Ejemplo de un componente funcional en JavaScript</p>
+                <p class="mt-2"><span class="text-purple-400">const</span> <span class="text-yellow-300">InitApp</span> = () => {</p>
+                <p class="ml-4"><span class="text-purple-400">const</span> [status, setStatus] = <span class="text-yellow-300">useState</span>(<span class="text-green-300">'ready'</span>);</p>
+                <p class="ml-4 mt-2 text-slate-400">console.<span class="text-yellow-300">log</span>(<span class="text-green-300">"Sistemas listos para el despegue..."</span>);</p>
+                <p class="ml-4 mt-2"><span class="text-purple-400">return</span> status === <span class="text-green-300">'ready'</span> ? <span class="text-blue-300">true</span> : <span class="text-blue-300">false</span>;</p>
+                <p class="mt-2">};</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 4: Gráficos y Datos -->
+        <section class="slide flex-col items-center max-w-5xl w-full text-center">
+            <h2 class="text-4xl font-bold mb-8 text-pink-400">Crecimiento Exponencial</h2>
+            <div class="flex items-end justify-center space-x-4 h-64 w-full max-w-md mx-auto mb-8 border-b border-slate-700">
+                <div class="bg-blue-500 w-12 h-24 rounded-t-lg transition-all hover:h-32 cursor-pointer relative group">
+                    <span class="absolute -top-8 left-0 w-full text-xs opacity-0 group-hover:opacity-100">2021</span>
+                </div>
+                <div class="bg-blue-400 w-12 h-40 rounded-t-lg transition-all hover:h-48 cursor-pointer relative group">
+                    <span class="absolute -top-8 left-0 w-full text-xs opacity-0 group-hover:opacity-100">2022</span>
+                </div>
+                <div class="bg-blue-300 w-12 h-56 rounded-t-lg transition-all hover:h-60 cursor-pointer relative group">
+                    <span class="absolute -top-8 left-0 w-full text-xs opacity-0 group-hover:opacity-100">2023</span>
+                </div>
+                <div class="bg-emerald-400 w-12 h-64 rounded-t-lg transition-all hover:scale-110 cursor-pointer relative group">
+                    <span class="absolute -top-8 left-0 w-full text-xs opacity-0 group-hover:opacity-100">2024</span>
+                </div>
+            </div>
+            <p class="text-slate-400 italic">Simulación de incremento en adopción de tecnologías Web3 y AI.</p>
+        </section>
+
+        <!-- Diapositiva 5: Inteligencia Artificial -->
+        <section class="slide flex-col items-center max-w-5xl w-full">
+            <div class="bg-gradient-to-br from-indigo-900 to-purple-900 p-10 rounded-3xl border border-indigo-500/30 flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1">
+                    <h2 class="text-4xl font-bold mb-4 text-white">IA Generativa</h2>
+                    <p class="text-indigo-100 leading-relaxed mb-6">La inteligencia artificial está transformando cómo creamos contenido, desde imágenes realistas hasta código complejo y música.</p>
+                    <button class="bg-white text-indigo-900 px-6 py-2 rounded-full font-bold hover:bg-indigo-100 transition-colors">Ver Más</button>
+                </div>
+                <div class="w-64 h-64 bg-slate-900/50 rounded-full flex items-center justify-center border-4 border-indigo-500/50 relative overflow-hidden">
+                    <i class="fas fa-brain text-8xl text-indigo-400 opacity-50"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-indigo-500/20 to-transparent animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 6: Interactividad -->
+        <section class="slide flex-col items-center max-w-4xl w-full text-center">
+            <h2 class="text-4xl font-bold mb-6 text-yellow-400">Elementos Interactivos</h2>
+            <p class="mb-10 text-slate-300">Prueba estos componentes diseñados para mejorar la experiencia de usuario.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-yellow-500 transition-all cursor-pointer">
+                    <i class="fas fa-mouse-pointer text-3xl mb-4 text-yellow-500"></i>
+                    <h3 class="font-bold mb-2">Hover Effects</h3>
+                    <p class="text-sm text-slate-400">Animaciones suaves al pasar el cursor.</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer">
+                    <i class="fas fa-mobile-alt text-3xl mb-4 text-blue-500"></i>
+                    <h3 class="font-bold mb-2">Responsive</h3>
+                    <p class="text-sm text-slate-400">Adaptable a cualquier dispositivo móvil.</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-emerald-500 transition-all cursor-pointer">
+                    <i class="fas fa-bolt text-3xl mb-4 text-emerald-500"></i>
+                    <h3 class="font-bold mb-2">Fast Load</h3>
+                    <p class="text-sm text-slate-400">Optimización de carga en milisegundos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 7: Galería -->
+        <section class="slide flex-col items-center max-w-5xl w-full">
+            <h2 class="text-3xl font-bold mb-8 text-blue-300">Visualización de Activos</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=300" class="rounded-lg h-40 w-full object-cover grayscale hover:grayscale-0 transition-all" alt="Data">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=300" class="rounded-lg h-40 w-full object-cover grayscale hover:grayscale-0 transition-all" alt="Chip">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=300" class="rounded-lg h-40 w-full object-cover grayscale hover:grayscale-0 transition-all" alt="Robot">
+                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=300" class="rounded-lg h-40 w-full object-cover grayscale hover:grayscale-0 transition-all" alt="Laptop">
+            </div>
+            <p class="mt-6 text-slate-500 text-sm">Uso de imágenes de alta resolución para captar la atención.</p>
+        </section>
+
+        <!-- Diapositiva 8: Ciberseguridad -->
+        <section class="slide flex-col items-start max-w-5xl w-full">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6 text-red-400">Seguridad Ante Todo</h2>
+                    <p class="text-lg text-slate-300 mb-6">En un mundo interconectado, la protección de datos es el pilar fundamental de cualquier infraestructura digital.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-slate-800/50 rounded-lg">
+                            <i class="fas fa-lock text-red-500 mr-4"></i>
+                            <span>Encriptación de Extremo a Extremo</span>
+                        </div>
+                        <div class="flex items-center p-4 bg-slate-800/50 rounded-lg">
+                            <i class="fas fa-shield-alt text-red-500 mr-4"></i>
+                            <span>Protocolos Zero-Trust</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 bg-slate-800 p-2 rounded-2xl">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600" class="rounded-xl" alt="Seguridad">
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 9: Resumen -->
+        <section class="slide flex-col items-center max-w-4xl w-full">
+            <h2 class="text-4xl font-bold mb-10 text-slate-200">Puntos Clave</h2>
+            <div class="w-full space-y-4">
+                <div class="flex items-center justify-between p-6 bg-slate-800 rounded-xl border-l-4 border-blue-500">
+                    <span class="text-xl font-medium">Adaptabilidad Digital</span>
+                    <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-sm">Prioridad 1</span>
+                </div>
+                <div class="flex items-center justify-between p-6 bg-slate-800 rounded-xl border-l-4 border-emerald-500">
+                    <span class="text-xl font-medium">Integración de IA</span>
+                    <span class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-sm">Prioridad 2</span>
+                </div>
+                <div class="flex items-center justify-between p-6 bg-slate-800 rounded-xl border-l-4 border-purple-500">
+                    <span class="text-xl font-medium">Enfoque en Seguridad</span>
+                    <span class="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full text-sm">Prioridad 3</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 10: Despedida -->
+        <section class="slide flex-col items-center text-center max-w-4xl">
+            <div class="mb-8 w-24 h-24 bg-gradient-to-tr from-blue-600 to-emerald-500 rounded-full flex items-center justify-center animate-bounce">
+                <i class="fas fa-check text-4xl text-white"></i>
+            </div>
+            <h2 class="text-5xl font-extrabold mb-4">¡Gracias por su Atención!</h2>
+            <p class="text-xl text-slate-400 mb-12">¿Tienes alguna pregunta? Estamos aquí para ayudarte a innovar.</p>
+            <div class="flex space-x-6 text-2xl text-slate-500">
+                <i class="fab fa-twitter hover:text-blue-400 cursor-pointer transition-colors"></i>
+                <i class="fab fa-linkedin hover:text-blue-600 cursor-pointer transition-colors"></i>
+                <i class="fab fa-github hover:text-white cursor-pointer transition-colors"></i>
+                <i class="fas fa-globe hover:text-emerald-400 cursor-pointer transition-colors"></i>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigation Footer -->
+    <footer class="p-6 bg-slate-800/50 flex flex-col items-center space-y-4">
+        <div class="flex space-x-2" id="progress-dots">
+            <!-- Dots will be generated by JS -->
+        </div>
+        
+        <div class="flex space-x-4">
+            <button onclick="prevSlide()" class="bg-slate-700 hover:bg-slate-600 text-white w-12 h-12 rounded-full flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed" id="prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="bg-blue-600 hover:bg-blue-500 text-white px-8 h-12 rounded-full font-bold flex items-center justify-center transition-all" id="next-btn">
+                <span>Siguiente</span>
+                <i class="fas fa-chevron-right ml-2"></i>
+            </button>
+        </div>
+        
+        <p class="text-[10px] text-slate-500 uppercase tracking-widest">Usa las flechas del teclado o los botones</p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slideNumber = document.getElementById('slide-number');
+        const dotsContainer = document.getElementById('progress-dots');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Initialize Dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = `progress-dot h-2 w-2 rounded-full bg-slate-600 transition-all cursor-pointer ${index === 0 ? 'active' : ''}`;
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.progress-dot');
+
+        function updateUI() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            slideNumber.innerText = `Diapositiva ${currentSlide + 1} / ${slides.length}`;
+            
+            // Update buttons
+            prevBtn.disabled = currentSlide === 0;
+            
+            if (currentSlide === slides.length - 1) {
+                nextBtn.innerHTML = '<span>Finalizar</span> <i class="fas fa-flag-checkered ml-2"></i>';
+                nextBtn.classList.replace('bg-blue-600', 'bg-emerald-600');
+            } else {
+                nextBtn.innerHTML = '<span>Siguiente</span> <i class="fas fa-chevron-right ml-2"></i>';
+                nextBtn.classList.replace('bg-emerald-600', 'bg-blue-600');
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateUI();
+            } else {
+                // Last slide action
+                const confirmRestart = document.createElement('div');
+                confirmRestart.className = "fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4";
+                confirmRestart.innerHTML = `
+                    <div class="bg-slate-800 p-8 rounded-2xl text-center max-w-sm border border-slate-700">
+                        <h3 class="text-2xl font-bold mb-4">¿Deseas reiniciar?</h3>
+                        <p class="text-slate-400 mb-6">Has llegado al final de la presentación.</p>
+                        <div class="flex space-x-4">
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" class="flex-1 py-2 rounded-lg bg-slate-700">Cerrar</button>
+                            <button onclick="location.reload()" class="flex-1 py-2 rounded-lg bg-blue-600">Reiniciar</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(confirmRestart);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateUI();
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Swipe support for touch devices
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        });
+
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) nextSlide();
+            if (touchendX > touchstartX + 50) prevSlide();
+        }
+    </script>
+</body>
+</html>
